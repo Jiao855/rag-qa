@@ -62,6 +62,16 @@ import vector_store as vs
 import history as hist
 import trace_log as tl
 
+# .env 必须在这里就加载，不能等建客户端时——下面 MODEL 在模块导入时
+# 就要取值，晚一步就读不到 .env 里的 QA_MODEL。
+# 之前 load_dotenv 藏在 vector_store.get_api_key() 里，实测导入阶段
+# 根本没被调用，所以写进 .env 的 QA_MODEL 一直不生效。
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+except Exception:
+    pass                                        # 没有 python-dotenv 时退回系统环境变量
+
 # ================================= ===========================
 # ★ 最常改的开关 —— 放最前面，不用往下翻
 # ============================================================

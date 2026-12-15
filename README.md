@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | 语言 | Python 3.12 | 已就绪 |
 | 环境 | conda 环境 `ai`（`D:/Anaconda3/envs/ai`） | 已就绪 |
-| 对话模型 | `deepseek-v4.1-flash`（阿里云百炼专属网关） | 已接入 |
+| 对话模型 | `deepseek-v4.1-flash-1017`（固定快照号，`QA_MODEL` 可覆盖） | 已接入 |
 | 嵌入模型 | `qwen3.7-text-embedding-flash`（1024 维） | 已接入 |
 | 向量检索 | **手写实现**（numpy + npz 落盘） | 已完成 |
 | 关键词检索 | **手写 BM25**（jieba 分词 + 倒排索引），与向量用 RRF 融合 | 已启用，+9pp |
@@ -680,21 +680,31 @@ API Key 优先从同目录 `.env` 读，读不到再用系统环境变量 `DASHS
 ```
 智能问答应用/
 ├── README.md          项目说明（本文件）
-├── .env               API Key
-├── main.py            v5 主程序：检索 + 组装 prompt + 对话 + 模式开关
+├── requirements.txt   依赖清单（10 个包，版本钉死）
+├── .env.example       环境变量模板（复制为 .env 填 key）
+├── .env               API Key（已在 .gitignore，不提交）
+├── main.py            主程序：检索 + 组装 prompt + 对话 + 三模式 + agent 循环
 ├── api.py             v7.2 HTTP 服务层（FastAPI），业务逻辑全部复用 main.py
+├── ingest.py          v7.7 入库管道：指纹增量 / 原子写 / 删除同步（--dry-run）
 ├── trace_log.py       v7.2 轨迹日志：一轮问答每步一行 JSON
 ├── history.py         v5 上下文管理：滑动窗口 / 摘要 / 事实抽取
-├── vector_store.py    检索内核：切块 / 编码 / 入库 / 向量检索 / BM25 / RRF
+├── vector_store.py    检索内核：切块 / 章节识别 / 编码 / 向量检索 / BM25 / RRF / 精排
 ├── build_index.py     离线入库脚本
-├── eval.py            评测脚本：recall@k / 误拒率 / 阈值安全区
-├── eval_set.json      评测集：98 题（应答题 80）+ 标准答案原文片段
-├── eval_result.json   上一次评测的完整结果（机器可读，便于前后对比）
+├── eval.py            检索评测：recall@k / 误拒率 / 阈值安全区（120 题）
+├── eval_tools.py      工具选择评测：12 道题，只判第一次调用的工具
+├── eval_tools.json    工具评测集
+├── eval_set.json      检索评测集：120 题（应答题 102）+ 标准答案原文片段
+├── eval_followup.py   追问改写评测
+├── eval_result.json   上一次检索评测的完整结果（机器可读，便于前后对比）
+├── call_api.py        HTTP 客户端示例（requests 调 /ask）
+├── chat.bat           双击启动命令行对话
+├── api.bat            双击启动 HTTP 服务
 ├── index.npz          向量（二进制，n×1024）
 ├── index.json         块文本 + 元数据
 ├── logs/              轨迹日志，按天一个文件（trace-2026-11-25.jsonl）
-└── docs/              语料（txt / md / docx 都能直接放进来）
+└── docs/              语料（txt / md / docx / pdf 都能直接放进来）
     ├── 项目用文献综述素材.docx   2.6 万字，主力语料
+    ├── 【格式】重庆邮电大学硕士学位论文写作标准.pdf   22 页 → 229 块
     ├── 测试.txt
     ├── 员工手册.md
     ├── 项目排班说明.md
