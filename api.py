@@ -18,11 +18,13 @@
     早晚漂移成两个行为不同的系统 —— 而且线上线下不一致时最难查。
 """
 
+import os
 import threading
 import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 import history as hist
@@ -74,9 +76,26 @@ async def lifespan(_app):
 app = FastAPI(
     title="智能问答 API",
     version="0.1.0",
-    description="RAG + Agent 的问答服务。业务逻辑来自 main.py，本层只负责收发。",
+    description=(
+        "企业内部文档问答服务。\n\n"
+        "- 第一次用：打开 http://127.0.0.1:8000/ 中文试用页（推荐）\n"
+        "- 本页 /docs 是接口参数文档，给开发时看字段用的\n"
+        "- 业务逻辑来自 main.py，本层只负责收发"
+    ),
     lifespan=lifespan,
 )
+
+
+# 中文试用页的文件路径（web/index.html，和本文件同目录）
+_WEB_INDEX = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "web", "index.html"
+)
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    """中文试用页。只调 /ask 一个接口；/docs 留着看参数。"""
+    return FileResponse(_WEB_INDEX, media_type="text/html; charset=utf-8")
 
 
 class AskRequest(BaseModel):

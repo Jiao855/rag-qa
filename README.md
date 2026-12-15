@@ -361,7 +361,7 @@ v7.3/v7.4 把改写的「准确率」往上推了一截，但架构没变：**�
 conda activate ai
 cd C:/Users/tx/Desktop/就业/智能问答应用
 
-uvicorn api:app --port 8000          # 然后打开 http://127.0.0.1:8000/docs
+uvicorn api:app --port 8000          # 然后打开 http://127.0.0.1:8000/ 中文试用页（/docs 是参数文档）
 uvicorn api:app --reload --port 8000 # 开发时自动重载
 ```
 
@@ -656,7 +656,7 @@ python main.py            # 之后每次：问答（命令行）
 
 python main.py --mode agent   # 换成 agent 模式（默认 assistant）
 
-uvicorn api:app --port 8000   # 起 HTTP 服务，接口文档在 /docs
+uvicorn api:app --port 8000   # 起 HTTP 服务，浏览器开 http://127.0.0.1:8000/（中文试用页）
 
 python eval.py --check    # 离线预检评测集，零成本
 python eval.py            # 跑评测，只用 embedding 额度

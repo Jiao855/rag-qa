@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业文档问答 · 试用</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f8; color: #1f2329;
+         font-family: system-ui, "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 30px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: #646a73; font-size: 14px; margin: 0 0 22px; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e3e5e8; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .lab { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  textarea { width: 100%; min-height: 84px; resize: vertical; font: inherit; font-size: 15px;
+             padding: 10px 12px; border: 1px solid #d0d4da; border-radius: 8px; outline: none; }
+  textarea:focus, input[type=text]:focus { border-color: #3370ff; box-shadow: 0 0 0 2px rgba(51,112,255,.12); }
+  .examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .examples > span { font-size: 12px; color: #8a9099; }
+  .chip { border: 1px solid #d0d4da; background: #f7f8fa; border-radius: 999px;
+          padding: 4px 12px; font: inherit; font-size: 13px; color: #1f2329; cursor: pointer; }
+  .chip:hover { border-color: #3370ff; color: #3370ff; }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mode { border: 1px solid #d0d4da; border-radius: 10px; padding: 10px 12px; cursor: pointer; display: block; }
+  .mode input { margin: 0 6px 0 0; vertical-align: -1px; }
+  .mode b { font-size: 14px; }
+  .mode small { display: block; color: #646a73; font-size: 12px; margin-top: 4px; line-height: 1.5; }
+  .mode:has(input:checked) { border-color: #3370ff; background: #f0f5ff; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .row label { font-size: 13px; color: #646a73; }
+  input[type=text] { border: 1px solid #d0d4da; border-radius: 8px; padding: 8px 10px;
+                     font: inherit; font-size: 13px; width: 160px; outline: none; }
+  .primary { background: #3370ff; color: #fff; border: 0; border-radius: 8px;
+             padding: 11px 26px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .primary:disabled { background: #9db8ff; cursor: default; }
+  .ghost { background: #fff; border: 1px solid #d0d4da; border-radius: 8px;
+           padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; color: #1f2329; }
+  .ghost:hover { border-color: #3370ff; color: #3370ff; }
+  .grow { flex: 1; }
+  #result { display: none; }
+  .answer { font-size: 16px; line-height: 1.8; white-space: pre-wrap; }
+  .empty { color: #8a9099; font-size: 14px; }
+  .err { color: #d83931; font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #f2f3f5; color: #4e5969; }
+  .tag.rag { background: #e8f3ff; color: #1456c8; }
+  .tag.reject { background: #fff0e6; color: #c45500; }
+  .tag.agent { background: #ecf8ee; color: #237804; }
+  .tag.error { background: #ffece8; color: #d83931; }
+  .foot { color: #8a9099; font-size: 12px; line-height: 1.8; }
+  .foot a { color: #3370ff; text-decoration: none; }
+  @media (max-width: 620px) { .modes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>企业文档问答 · 试用</h1>
+  <p class="sub">用一句话提问，系统先在内部文档里找到相关片段，再组织成带出处（[1] [2]）的回答。</p>
+
+  <div class="card">
+    <label class="lab" for="q">你的问题</label>
+    <textarea id="q" placeholder="例如：年假有几天？"></textarea>
+    <div class="examples">
+      <span>点一下试试：</span>
+      <button type="button" class="chip" data-q="年假有几天">年假有几天</button>
+      <button type="button" class="chip" data-q="报销流程是什么">报销流程是什么</button>
+      <button type="button" class="chip" data-q="明天重庆会不会下雨">明天重庆会不会下雨（库里没有，应该拒答）</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="lab">回答方式</label>
+    <div class="modes">
+      <label class="mode">
+        <input type="radio" name="mode" value="strict">
+        <b>严格</b>
+        <small>只依据文档，查不到就直接说没有</small>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="assistant" checked>
+        <b>助手</b>
+        <small>查不到时可用常识回答，但会声明</small>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="agent">
+        <b>Agent</b>
+        <small>模型自己决定要不要查、查几次</small>
+      </label>
+    </div>
+    <div class="row">
+      <label for="sid">会话</label>
+      <input id="sid" type="text" placeholder="自动生成">
+      <button type="button" class="ghost" id="reset">清空这个会话</button>
+      <span class="grow"></span>
+      <button type="button" class="primary" id="ask">提问</button>
+    </div>
+  </div>
+
+  <div class="card" id="result">
+    <div class="answer" id="ans"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <p class="foot">
+    用法：同一个会话里连续追问，系统会记得上一句在聊什么（比如先问“年假有几天”，再问“那大促期间批吗”）。<br>
+    给开发者：接口参数文档在 <a href="/docs">/docs</a>。本页只调用一个接口：POST /ask。
+  </p>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var ROUTE_TEXT = { rag: '检索答题', reject: '拒答（没有找到依据）', agent: 'Agent 模式', error: '出错' };
+
+  function newSid() { return 'web-' + Math.random().toString(36).slice(2, 8); }
+  var sid = newSid();
+  $('#sid').value = sid;
+
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].onclick = function () { $('#q').value = this.getAttribute('data-q'); $('#q').focus(); };
+  }
+
+  $('#reset').onclick = function () {
+    fetch('/session/' + encodeURIComponent(sid), { method: 'DELETE' }).catch(function () {});
+    sid = newSid();
+    $('#sid').value = sid;
+    $('#result').style.display = 'none';
+    $('#ans').textContent = '';
+    $('#meta').innerHTML = '';
+  };
+
+  $('#ask').onclick = function () {
+    var q = $('#q').value.trim();
+    if (!q) { $('#q').focus(); return; }
+    var mode = document.querySelector('input[name=mode]:checked').value;
+    var btn = $('#ask');
+    btn.disabled = true;
+    btn.textContent = '正在检索并生成…';
+    $('#result').style.display = 'block';
+    $('#ans').className = 'answer empty';
+    $('#ans').textContent = '请稍等，一般 2 秒左右…';
+    $('#meta').innerHTML = '';
+    var t0 = Date.now();
+
+    fetch('/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, session_id: ($('#sid').value.trim() || sid), mode: mode })
+    }).then(function (r) {
+      return r.json().then(function (data) { return { ok: r.ok, status: r.status, data: data }; });
+    }).then(function (res) {
+      if (!res.ok) throw new Error((res.data && res.data.detail) || ('HTTP ' + res.status));
+      var d = res.data;
+      if (!d.answer) {
+        $('#ans').className = 'answer empty';
+        $('#ans').textContent = '这次没有回答：库里没有找到能作为依据的内容。';
+      } else {
+        $('#ans').className = 'answer';
+        $('#ans').textContent = d.answer;
+      }
+      var route = d.route || 'rag';
+      var tags = [];
+      if (d.steps) tags.push('<span class="tag agent">' + d.steps + ' 步</span>');
+      tags.push('<span class="tag ' + route + '">' + (ROUTE_TEXT[route] || route) + '</span>');
+      tags.push('<span class="tag">命中 ' + (d.hits || 0) + ' 块</span>');
+      tags.push('<span class="tag">' + (d.tokens || 0) + ' tokens</span>');
+      tags.push('<span class="tag">' + (d.elapsed_ms || (Date.now() - t0)) + ' ms</span>');
+      $('#meta').innerHTML = tags.join('');
+    }).catch(function (e) {
+      $('#ans').className = 'answer err';
+      $('#ans').textContent = '请求失败：' + e.message + '。请确认服务还在运行（那个黑窗口没有关）。';
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = '提问';
+    });
+  };
+})();
+</script>
+</body>
+</html>
