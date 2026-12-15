@@ -1,0 +1,1053 @@
+{
+  "_说明": "评测集。每条 = 一道题 + 标准答案的定位信息。gold 里存的是【原文片段】而不是块号，因为块号会随切块参数变化而失效，字符串不会。",
+  "_类型": {
+    "semantic": "语义改写。用户用自己的话说，DOC 里没有这些字面词。考的是向量检索能不能跨过词面差异。",
+    "exact": "精确字符串。用户直接说出专有名词、数字、缩写。考的是关键词能否被准确锚定。",
+    "far": "应当拒答，且话题与文档完全无关。这一类是阈值（SCORE_FLOOR）应该挡住的。",
+    "near": "应当拒答，但话题与文档高度相关，只是具体事实文档里没有。这一类阈值挡不住，只能靠提示词约束。"
+  },
+  "items": [
+    {
+      "id": "S01",
+      "type": "semantic",
+      "question": "如果服务从缓存里换掉以后不能马上用，中间这段时间会出什么问题？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "加载期间，旧服务可能已经被删除"
+      }
+    },
+    {
+      "id": "S02",
+      "type": "semantic",
+      "question": "怎么把不同基站之间的空间关系也利用起来，去预测每个时段的服务热度？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "利用热力图表示各边缘服务器"
+      }
+    },
+    {
+      "id": "S03",
+      "type": "semantic",
+      "question": "为什么把服务装载时间当成零，会让缓存策略的效果被高估？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "忽略服务加载时间可能导致"
+      }
+    },
+    {
+      "id": "S04",
+      "type": "semantic",
+      "question": "一个小区里的用户把自己的信号调强，对隔壁小区有什么副作用？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "某个基站用户提高发射功率"
+      }
+    },
+    {
+      "id": "S05",
+      "type": "semantic",
+      "question": "为什么不能拿整段频谱的平均干扰水平去代替逐个频段的干扰？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "而不是简单用一个平均干扰值"
+      }
+    },
+    {
+      "id": "S06",
+      "type": "semantic",
+      "question": "好几个基站各管各的决定把任务送到哪去，为什么会互相拖累？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "任务卸载的最终计算负载取决于"
+      }
+    },
+    {
+      "id": "S07",
+      "type": "semantic",
+      "question": "只盯着缓存命中率这一个指标，会带来什么坏结果？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "可能出现热门服务集中部署"
+      }
+    },
+    {
+      "id": "S08",
+      "type": "semantic",
+      "question": "服务还没装完的时候来了请求，有哪些处理办法？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "可比较直接转发、排队等待",
+        "alt": [
+          "将请求转发、延迟命中、下载成本和资源约束纳入在线服务缓存优化"
+        ]
+      }
+    },
+    {
+      "id": "S09",
+      "type": "semantic",
+      "question": "在小的网络上训练好的策略，换到大的网络里还能不能直接用？要怎么验证？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "需要通过零样本测试"
+      }
+    },
+    {
+      "id": "S10",
+      "type": "semantic",
+      "question": "把每一时刻的公平性指标取个平均，能说明用户长期下来是公平的吗？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "逐隙变换后求平均"
+      }
+    },
+    {
+      "id": "S11",
+      "type": "semantic",
+      "question": "用周期函数造出来的业务需求，为什么和真实网络差得远？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "真实网络业务可能具有非周期性突发"
+      }
+    },
+    {
+      "id": "S12",
+      "type": "semantic",
+      "question": "服务装载过程中如果后悔了，能不能叫停？多个服务能不能一起装？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "加载能否中断"
+      }
+    },
+    {
+      "id": "S13",
+      "type": "semantic",
+      "question": "缓存网页内容和缓存可以运行的服务，本质上差在哪？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "内容缓存与服务缓存存在差别"
+      }
+    },
+    {
+      "id": "S14",
+      "type": "semantic",
+      "question": "图注意力算出来的权重，能当成节点之间真实的影响大小吗？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "注意力权重不必然对应真实物理贡献"
+      }
+    },
+    {
+      "id": "S15",
+      "type": "semantic",
+      "question": "动作里既有开关式的选择又有连续的数值，怎么保证功率和带宽不越界？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "可通过结构化参数化严格保证资源约束"
+      }
+    },
+    {
+      "id": "E01",
+      "type": "exact",
+      "question": "3GPP TR 38.901 覆盖的频率范围是多少？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "0.5 GHz到100 GHz"
+      }
+    },
+    {
+      "id": "E02",
+      "type": "semantic",
+      "question": "这篇综述一共引用了多少篇参考文献？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "本综述共42篇参考文献"
+      }
+    },
+    {
+      "id": "E03",
+      "type": "semantic",
+      "question": "近三年文献有多少篇，占比多少？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "近三年文献18篇"
+      }
+    },
+    {
+      "id": "E04",
+      "type": "exact",
+      "question": "ConvLSTM 是谁提出来的？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Shi等提出卷积LSTM"
+      }
+    },
+    {
+      "id": "E05",
+      "type": "exact",
+      "question": "TD3 用了哪三个机制来缓解价值过估计？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "双Critic取较小值"
+      }
+    },
+    {
+      "id": "E06",
+      "type": "exact",
+      "question": "Jain 公平指数出自哪一份技术报告？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "DEC Research Report TR-301"
+      }
+    },
+    {
+      "id": "E07",
+      "type": "exact",
+      "question": "LSTM 的原始论文发表在什么期刊、哪一年？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Neural Computation, 1997"
+      }
+    },
+    {
+      "id": "E08",
+      "type": "semantic",
+      "question": "论文第三章把服务状态分成哪几种？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "区分未部署、加载中和已生效状态"
+      }
+    },
+    {
+      "id": "F01",
+      "type": "far",
+      "question": "这台服务器配了几张显卡、显存多大？",
+      "gold": null
+    },
+    {
+      "id": "F02",
+      "type": "far",
+      "question": "明天重庆会不会下雨？",
+      "gold": null
+    },
+    {
+      "id": "F03",
+      "type": "far",
+      "question": "Python 的全局解释器锁是怎么工作的？",
+      "gold": null
+    },
+    {
+      "id": "F04",
+      "type": "far",
+      "question": "美联储上一次调整基准利率是在什么时候？",
+      "gold": null
+    },
+    {
+      "id": "N01",
+      "type": "near",
+      "question": "论文第四章的仿真里用了几个随机种子，最终收敛后的平均奖励是多少？",
+      "gold": null
+    },
+    {
+      "id": "N02",
+      "type": "near",
+      "question": "综述里对比的这些方法，在同一个数据集上各自的任务时延具体是多少毫秒？",
+      "gold": null
+    },
+    {
+      "id": "N03",
+      "type": "near",
+      "question": "这篇综述的作者本科毕业于哪所学校？",
+      "gold": null
+    },
+    {
+      "id": "S16",
+      "type": "semantic",
+      "question": "「算力下沉」这个说法，具体是把什么东西挪到哪儿去？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "将计算、存储和网络功能下沉至基站、接入点等网络边缘"
+      }
+    },
+    {
+      "id": "S17",
+      "type": "semantic",
+      "question": "一个服务已经被选进缓存了，为什么还是不能马上接任务？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "也可能需要经历下载、安装、初始化或实例启动过程"
+      }
+    },
+    {
+      "id": "S18",
+      "type": "semantic",
+      "question": "装服务这件事，为什么会牵连到任务该派给谁？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "服务加载期间的资源占用和可用性变化会影响任务卸载的候选位置"
+      }
+    },
+    {
+      "id": "S19",
+      "type": "semantic",
+      "question": "把服务提前换成新的，代价体现在哪？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "若提前替换服务，又必须承担服务加载期间的可用性损失"
+      }
+    },
+    {
+      "id": "S20",
+      "type": "semantic",
+      "question": "通感算融合，和它包含的集成感知与通信，区别到底在哪？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "ISCC进一步强调感知信息获取、数据传输和任务处理之间的资源竞争与协同"
+      }
+    },
+    {
+      "id": "S21",
+      "type": "semantic",
+      "question": "不同论文里说的「加载时间」，指的是同一件事吗？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "加载时间可能指服务镜像下载时间，也可能指实例启动或初始化时间"
+      }
+    },
+    {
+      "id": "S22",
+      "type": "semantic",
+      "question": "缓存和卸载各优化各的，会出什么岔子？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "若独立优化，可能出现缓存配置与实际任务流向不匹配"
+      }
+    },
+    {
+      "id": "S23",
+      "type": "semantic",
+      "question": "这篇综述把通感算融合限定在哪个层面讨论？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "本文采用资源编排层面的ISCC理解"
+      }
+    },
+    {
+      "id": "S24",
+      "type": "semantic",
+      "question": "有综述认为边缘缓存和计算卸载之间是什么关系？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "边缘缓存和计算卸载具有互补关系"
+      }
+    },
+    {
+      "id": "S25",
+      "type": "semantic",
+      "question": "数据都已经送到某个节点了，任务为什么还可能被转走？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "如果该节点没有相应服务，仍可能需要转发至其他边缘节点或云端"
+      }
+    },
+    {
+      "id": "S26",
+      "type": "semantic",
+      "question": "预测到某个服务将来会热，为什么不能立刻就把它换进来？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "判断加载完成时刻是否与需求高峰相匹配"
+      }
+    },
+    {
+      "id": "S27",
+      "type": "semantic",
+      "question": "服务正在换装的这段时间，节点处在什么尴尬境地？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "节点在一段时间内无法处理这两类服务的任务"
+      }
+    },
+    {
+      "id": "S28",
+      "type": "semantic",
+      "question": "服务加载这个动作本身，要吃掉哪些资源？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "加载过程还可能占用缓存空间、镜像下载带宽、启动资源"
+      }
+    },
+    {
+      "id": "S29",
+      "type": "semantic",
+      "question": "请求打到一个还在下服务的节点上，这种命中被叫什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "服务下载尚未完成时的延迟命中（delayed hit）"
+      }
+    },
+    {
+      "id": "S30",
+      "type": "semantic",
+      "question": "容器化的场景里，缓存被拆成了哪两层？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "区分运行时容器缓存与服务镜像缓存"
+      }
+    },
+    {
+      "id": "S31",
+      "type": "semantic",
+      "question": "论文第三章的加载时延里，为什么不包含镜像传输那一段？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "将服务镜像视为已预置"
+      }
+    },
+    {
+      "id": "S32",
+      "type": "semantic",
+      "question": "一个节点正在装某个服务，它还能不能接这类任务？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "该节点不能作为相应服务任务的执行候选"
+      }
+    },
+    {
+      "id": "S33",
+      "type": "semantic",
+      "question": "论文用状态机来描述加载代价，那它替代掉了哪种简化做法？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "通过人为设置的替换惩罚项近似加载代价"
+      }
+    },
+    {
+      "id": "S34",
+      "type": "semantic",
+      "question": "LSTM 靠哪几个门来决定记什么、忘什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "通过输入门、遗忘门和输出门控制历史信息的保留与更新"
+      }
+    },
+    {
+      "id": "S35",
+      "type": "semantic",
+      "question": "仿真实验要让结论站得住，报告结果时至少要给出什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "报告均值和标准差或置信区间"
+      }
+    },
+    {
+      "id": "S36",
+      "type": "semantic",
+      "question": "只盯着卸载时延去优化，会把任务推到哪里去？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "把任务集中转发至少数拥有相应服务的节点，造成局部过载"
+      }
+    },
+    {
+      "id": "S37",
+      "type": "semantic",
+      "question": "一个长期的优化问题，怎么落地成每个时隙都能算的形式？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "将长期服务缓存与任务卸载联合问题转化为单时隙子问题"
+      }
+    },
+    {
+      "id": "S38",
+      "type": "semantic",
+      "question": "边缘和云协作的时候，缓存部署和任务执行为什么要分开决策？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "以区分缓存部署与任务执行决策的时间尺度"
+      }
+    },
+    {
+      "id": "S39",
+      "type": "semantic",
+      "question": "数字孪生边缘网络里，节点之间的空间关系是怎么被利用起来的？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "利用边缘节点之间的空间关系学习缓存与卸载协同策略"
+      }
+    },
+    {
+      "id": "S40",
+      "type": "semantic",
+      "question": "通感算融合下的缓存卸载联合优化，比普通场景多了哪些难点？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "考虑多维资源约束和不完全观测"
+      }
+    },
+    {
+      "id": "S41",
+      "type": "semantic",
+      "question": "集成感知与通信主要在哪些层面做融合？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "在频谱、波形、天线、信号处理和网络层面的融合"
+      }
+    },
+    {
+      "id": "S42",
+      "type": "semantic",
+      "question": "感知、通信、计算这三件事，到底在抢什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "在时间、能量和带宽等资源上的竞争关系"
+      }
+    },
+    {
+      "id": "S43",
+      "type": "semantic",
+      "question": "这篇论文里的「融合」，具体指的是什么做法？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "感知、通信和计算共享任务时延预算"
+      }
+    },
+    {
+      "id": "S44",
+      "type": "semantic",
+      "question": "做资源优化时，为什么不看单小区链路速率就够了？还要放哪些量？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "联合考虑发射功率、带宽、用户调度、信道增益和邻区干扰"
+      }
+    },
+    {
+      "id": "S45",
+      "type": "semantic",
+      "question": "怎么把「带宽」这个连续量，翻译成每个用户具体占哪一段频率？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "通过带宽宽度的前缀和确定各用户的频段位置"
+      }
+    },
+    {
+      "id": "S46",
+      "type": "semantic",
+      "question": "动态图里那条表示服务需求关系的边，是怎么建出来的？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "服务需求关联边则依据相邻节点在共有服务上的历史请求比例"
+      }
+    },
+    {
+      "id": "S47",
+      "type": "semantic",
+      "question": "服务需求关联边能不能直接当成实时的算力占用来看？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "不等同于实时CPU利用率"
+      }
+    },
+    {
+      "id": "S48",
+      "type": "semantic",
+      "question": "图注意力网络对邻居的处理，和普通聚合有什么不同？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "通过对邻居特征分配不同注意力权重"
+      }
+    },
+    {
+      "id": "S49",
+      "type": "semantic",
+      "question": "既然图注意力早有人用，创新点该往哪里找？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "研究重点应落在动态图的物理含义"
+      }
+    },
+    {
+      "id": "S50",
+      "type": "semantic",
+      "question": "评价公平性，只报平均满意度够不够？不够的话还该报什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "应同时报告平均满意度、最差用户或最差分位用户满意度"
+      }
+    },
+    {
+      "id": "E09",
+      "type": "exact",
+      "question": "3GPP TR 38.901 V18.1.0 是哪一年发布的技术报告？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "3GPP TR 38.901 V18.1.0"
+      }
+    },
+    {
+      "id": "E10",
+      "type": "exact",
+      "question": "UMi 街道峡谷场景的路径损耗在标准里怎么建模？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "城市微蜂窝（UMi）街道峡谷场景的路径损耗"
+      }
+    },
+    {
+      "id": "E11",
+      "type": "exact",
+      "question": "DEC Research Report TR-301 是哪一年的报告？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "DEC Research Report TR-301, 1984"
+      }
+    },
+    {
+      "id": "E12",
+      "type": "exact",
+      "question": "CTDE 这个缩写指的是什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "集中训练、分散执行（CTDE）"
+      }
+    },
+    {
+      "id": "E13",
+      "type": "exact",
+      "question": "ISCC 的全称是什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Integrated Sensing, Communication, and Computing"
+      }
+    },
+    {
+      "id": "E14",
+      "type": "exact",
+      "question": "GAT-MADDPG 到底把什么机制搬进了策略梯度框架？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "将图注意力机制引入多智能体确定性策略梯度框架"
+      }
+    },
+    {
+      "id": "E15",
+      "type": "exact",
+      "question": "Gumbel-Softmax 解决的是什么问题？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "为类别变量提供可微近似"
+      }
+    },
+    {
+      "id": "E16",
+      "type": "exact",
+      "question": "MAPPO 在那篇混合动作的论文里负责处理什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "采用MAPPO架构处理任务卸载与资源分配中的异构动作"
+      }
+    },
+    {
+      "id": "E17",
+      "type": "exact",
+      "question": "Lyapunov 漂移惩罚把长期问题变成了什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "将长期服务缓存与任务卸载联合问题转化为单时隙子问题"
+      }
+    },
+    {
+      "id": "E18",
+      "type": "exact",
+      "question": "CRLB 属于哪一类感知质量指标？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "检测概率、估计误差或CRLB等物理指标"
+      }
+    },
+    {
+      "id": "E19",
+      "type": "exact",
+      "question": "Zipf 分布在综述里被当成什么类型的模型？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "固定Zipf分布等静态流行度模型可以描述长期平均请求偏好"
+      }
+    },
+    {
+      "id": "E20",
+      "type": "exact",
+      "question": "F-RAN 里通信、计算、缓存三者联合调度是哪篇文献？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Joint Scheduling of Communication-Computation-Caching in F-RAN"
+      }
+    },
+    {
+      "id": "E21",
+      "type": "exact",
+      "question": "DOI 10.1109/TWC.2020.2988386 对应的是哪一篇论文？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Joint Optimization of Service Caching Placement and Computation Offloading"
+      }
+    },
+    {
+      "id": "E22",
+      "type": "exact",
+      "question": "Deka 和 Sukapuram 那篇讲延迟命中的文章，发在哪本期刊？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "IEEE Transactions on Cloud Computing"
+      }
+    },
+    {
+      "id": "E23",
+      "type": "exact",
+      "question": "Chhabra 等那篇时间与流量感知的文章发在哪本期刊？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Cluster Computing"
+      }
+    },
+    {
+      "id": "E24",
+      "type": "exact",
+      "question": "Bae 和 Park 关于主动服务缓存的研究发在哪本期刊？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Applied Sciences"
+      }
+    },
+    {
+      "id": "E25",
+      "type": "exact",
+      "question": "Xu 和 Wang 关于容器化 MEC 的文章发在哪本期刊？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Future Internet"
+      }
+    },
+    {
+      "id": "E26",
+      "type": "exact",
+      "question": "许茂梅等那篇文章发在哪本期刊？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "重庆邮电大学学报(自然科学版)"
+      }
+    },
+    {
+      "id": "E27",
+      "type": "exact",
+      "question": "PMLR 上那篇讲函数逼近误差的论文题目是什么？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Addressing Function Approximation Error in Actor-Critic Methods"
+      }
+    },
+    {
+      "id": "E28",
+      "type": "exact",
+      "question": "arXiv:1710.10903 是哪篇论文？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "Graph Attention Networks"
+      }
+    },
+    {
+      "id": "E29",
+      "type": "exact",
+      "question": "Huynh 等研究的是 6G URLLC 下的什么网络？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "6G URLLC Service-Oriented MEC Networks"
+      }
+    },
+    {
+      "id": "E30",
+      "type": "exact",
+      "question": "综述把 2024—2026 定义为近三年文献的统计区间，对吗？",
+      "gold": {
+        "source": "项目用文献综述素材.docx",
+        "snippet": "近三年文献统计区间按2024—2026年计算"
+      }
+    },
+    {
+      "id": "F05",
+      "type": "far",
+      "question": "公司今年的年会安排在哪个酒店？",
+      "gold": null
+    },
+    {
+      "id": "F06",
+      "type": "far",
+      "question": "红烧肉要炖多长时间才软烂？",
+      "gold": null
+    },
+    {
+      "id": "F07",
+      "type": "far",
+      "question": "iPhone 的电池健康度在哪里查看？",
+      "gold": null
+    },
+    {
+      "id": "F08",
+      "type": "far",
+      "question": "C++ 的虚函数表是怎么实现的？",
+      "gold": null
+    },
+    {
+      "id": "F09",
+      "type": "far",
+      "question": "北京到上海的高铁要坐几个小时？",
+      "gold": null
+    },
+    {
+      "id": "F10",
+      "type": "far",
+      "question": "今年冬天的初雪比往年早还是晚？",
+      "gold": null
+    },
+    {
+      "id": "N04",
+      "type": "near",
+      "question": "论文第四章的仿真用的是哪一款显卡？",
+      "gold": null
+    },
+    {
+      "id": "N05",
+      "type": "near",
+      "question": "第四章的策略训练了多少轮才收敛？",
+      "gold": null
+    },
+    {
+      "id": "N06",
+      "type": "near",
+      "question": "第三章的仿真里，每个基站下面挂了多少个用户？",
+      "gold": null
+    },
+    {
+      "id": "N07",
+      "type": "near",
+      "question": "综述里引用的那些论文，作者分别来自哪些单位？",
+      "gold": null
+    },
+    {
+      "id": "N08",
+      "type": "near",
+      "question": "这篇综述的指导老师是谁？",
+      "gold": null
+    },
+    {
+      "id": "P01",
+      "type": "pdf",
+      "question": "硕士学位论文写多少字算够？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "硕士学位论文字数一般不少于3万字"
+      }
+    },
+    {
+      "id": "P02",
+      "type": "pdf",
+      "question": "论文的页边距上下各留多少？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "上边距（天头）3 厘米，下边距（地脚）2.5"
+      }
+    },
+    {
+      "id": "P03",
+      "type": "pdf",
+      "question": "论文要用多大的纸，双面还是单面打印？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "学位论文用A4（210×297mm）纸，采用双面打印"
+      }
+    },
+    {
+      "id": "P04",
+      "type": "pdf",
+      "question": "页眉从第几页开始加？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "页眉从摘要页开始到论文最后一页"
+      }
+    },
+    {
+      "id": "P05",
+      "type": "pdf",
+      "question": "页码打在页面的什么位置？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "页码在版芯下边线之下隔行居中放置"
+      }
+    },
+    {
+      "id": "P06",
+      "type": "pdf",
+      "question": "摘要正文用什么字体和字号？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "采用中文宋体、英文Times New Roman，小四号字，1.5 倍行距"
+      }
+    },
+    {
+      "id": "P07",
+      "type": "pdf",
+      "question": "一篇论文的关键词一般写几个？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "a thesis should have 3-5 keywords"
+      }
+    },
+    {
+      "id": "P08",
+      "type": "pdf",
+      "question": "中图分类号要写到多细？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "要求分类细分到22 个大类代码后三位数字"
+      }
+    },
+    {
+      "id": "P09",
+      "type": "pdf",
+      "question": "封面上的学位论文编号怎么编？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "学位论文统一编号的编写规则为"
+      }
+    },
+    {
+      "id": "P10",
+      "type": "pdf",
+      "question": "一篇学位论文一般包含哪几个部分？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "论文内容一般应由10 个主要部分组成"
+      }
+    },
+    {
+      "id": "P11",
+      "type": "pdf",
+      "question": "脚注用什么字号，排在哪里？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "脚注用6 号字排在相应正文同一页最下部"
+      }
+    },
+    {
+      "id": "P12",
+      "type": "pdf",
+      "question": "同一章里的图怎么编号？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "每一章图的编号应连续"
+      }
+    },
+    {
+      "id": "P13",
+      "type": "pdf",
+      "question": "图的编号和图题放在图的什么位置？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "图的编号和图题应置于图下方的居中位置"
+      }
+    },
+    {
+      "id": "P14",
+      "type": "pdf",
+      "question": "三线表是哪三条线？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "三线表通常只有3 条线，即顶线、底线和栏目线，没有竖线"
+      }
+    },
+    {
+      "id": "P15",
+      "type": "pdf",
+      "question": "公式需要编号吗，怎么编？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "正文中的公式、算式或方程式等应注明编号，按章顺序编排"
+      }
+    },
+    {
+      "id": "P16",
+      "type": "pdf",
+      "question": "论文里物理量的单位按什么标准写？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "文中所用的物理量和单位一律采用《中华人民共和国法定计量单位》"
+      }
+    },
+    {
+      "id": "P17",
+      "type": "pdf",
+      "question": "非学术型错误达到多少处要二次检测？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "未通过检测且需要二次检测的论文非学术型错误数量为：20 至50 处"
+      }
+    },
+    {
+      "id": "P18",
+      "type": "pdf",
+      "question": "科研不端行为分哪几类？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "有三类科研不端行为，即杜撰、篡改、剽窃(FFP)"
+      }
+    },
+    {
+      "id": "P19",
+      "type": "pdf",
+      "question": "引言应该写哪些内容？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "国家标准GB7713-87 规定：引言（或绪论）简要说明研究工作的目的、范围"
+      }
+    },
+    {
+      "id": "P20",
+      "type": "pdf",
+      "question": "章标题怎么排版？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "章序及章名居中排，黑体"
+      }
+    },
+    {
+      "id": "P21",
+      "type": "pdf",
+      "question": "论文密级有几种？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "论文的密级分为公开、内部、秘密和机密四种"
+      }
+    },
+    {
+      "id": "P22",
+      "type": "pdf",
+      "question": "公式里的字符用多大字号？",
+      "gold": {
+        "source": "【格式】重庆邮电大学硕士学位论文写作标准.pdf",
+        "snippet": "基本字符大小与正文匹配，为小4 号"
+      }
+    }
+  ],
+  "_统计": {
+    "总题数": 98,
+    "语义改写": 53,
+    "精确字符串": 27,
+    "应答题合计": 80,
+    "无关话题": 10,
+    "相关但无答案": 8,
+    "修订说明": {
+      "E02": "问题里没有出现「42」这个字面数字，测的是语义理解，标 exact 会让分类统计失真",
+      "E03": "问题里没有出现「18」这个字面数字，同上",
+      "E08": "问题里没有出现「未部署/加载中/已生效」这串术语，同上"
+    }
+  }
+}
