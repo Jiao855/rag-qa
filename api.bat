@@ -14,13 +14,13 @@ cd /d "%~dp0"
 set PY="D:\Anaconda3\envs\ai\python.exe"
 if not exist %PY% set PY=python
 
-echo Starting the HTTP service on http://127.0.0.1:8000
-echo   Swagger UI : http://127.0.0.1:8000/docs
-echo   Health     : http://127.0.0.1:8000/health
-echo   Stop       : Ctrl+C
+echo Starting on http://127.0.0.1:8000
+echo   Open in browser : http://127.0.0.1:8000/       (trial page, type your question here)
+echo   API docs (dev)  : http://127.0.0.1:8000/docs   (Swagger, English)
+echo   Health          : http://127.0.0.1:8000/health
+echo   Stop            : Ctrl+C
 echo.
-echo NOTE: this window does not accept typed questions.
-echo       Use the Swagger UI above, or run chat.bat for the CLI.
+echo This window does not accept typed questions.
 echo.
 
 %PY% -m uvicorn api:app --port 8000

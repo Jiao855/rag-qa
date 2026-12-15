@@ -60,7 +60,7 @@
 
   <div class="card">
     <label class="lab" for="q">你的问题</label>
-    <textarea id="q" placeholder="例如：年假有几天？"></textarea>
+    <textarea id="q" autofocus placeholder="在这里输入你的问题，例如：年假有几天？"></textarea>
     <div class="examples">
       <span>点一下试试：</span>
       <button type="button" class="chip" data-q="年假有几天">年假有几天</button>
@@ -84,7 +84,7 @@
       </label>
       <label class="mode">
         <input type="radio" name="mode" value="agent">
-        <b>Agent</b>
+        <b>Agent 自主</b>
         <small>模型自己决定要不要查、查几次</small>
       </label>
     </div>
@@ -165,7 +165,7 @@
       if (d.steps) tags.push('<span class="tag agent">' + d.steps + ' 步</span>');
       tags.push('<span class="tag ' + route + '">' + (ROUTE_TEXT[route] || route) + '</span>');
       tags.push('<span class="tag">命中 ' + (d.hits || 0) + ' 块</span>');
-      tags.push('<span class="tag">' + (d.tokens || 0) + ' tokens</span>');
+      tags.push('<span class="tag">消耗 ' + (d.tokens || 0) + ' token</span>');
       tags.push('<span class="tag">' + (d.elapsed_ms || (Date.now() - t0)) + ' ms</span>');
       $('#meta').innerHTML = tags.join('');
     }).catch(function (e) {
